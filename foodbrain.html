@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Menebak Makanan Daerah Indonesia</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f7f7f7;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            color: #333;
+        }
+        #game-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 70%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .clue {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        input {
+            padding: 10px;
+            width: 60%;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #28a745;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #result {
+            font-weight: bold;
+            font-size: 20px;
+        }
+        #score {
+            font-size: 18px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-container">
+        <h1>Game Menebak Makanan Daerah Indonesia</h1>
+        <div class="clue" id="food-clue"></div>
+        <div>
+            <input type="text" id="answer" placeholder="Tebak nama makanan...">
+            <button onclick="checkAnswer()">Cek Jawaban</button>
+        </div>
+        <div id="result"></div>
+        <button onclick="nextFood()">Gambar Berikutnya</button>
+        <p id="score">Skor: 0</p>
+    </div>
+
+    <script>
+        // Daftar makanan dengan clue dan nama
+        const foods = [
+            {
+                name: "Rendang", 
+                clue: "Makanan berwarna coklat ini berasal dari Sumatera Barat, terbuat dari daging sapi yang dimasak dengan santan dan rempah-rempah."
+            },
+            {
+                name: "Pempek", 
+                clue: "Makanan khas Palembang yang terbuat dari ikan dan tepung sagu, biasanya disajikan dengan kuah cuka pedas."
+            },
+            {
+                name: "Gudeg", 
+                clue: "Makanan manis yang terbuat dari nangka muda ini berasal dari Yogyakarta, dimasak dengan santan dan rempah."
+            },
+            {
+                name: "Rawon", 
+                clue: "Sup daging yang berwarna hitam ini berasal dari Jawa Timur, memiliki rasa gurih dengan bumbu kluwek."
+            },
+            {
+                name: "Sate Lilit", 
+                clue: "Sate khas Bali yang menggunakan daging yang dicincang halus dan dibalutkan pada batang serai."
+            }
+        ];
+
+        let currentFoodIndex = 0;
+        let score = 0;
+
+        function loadFood() {
+            const food = foods[currentFoodIndex];
+            document.getElementById('food-clue').textContent = food.clue;
+            document.getElementById('answer').value = '';
+            document.getElementById('result').textContent = '';
+        }
+
+        function checkAnswer() {
+            const userAnswer = document.getElementById('answer').value.trim().toLowerCase();
+            const correctAnswer = foods[currentFoodIndex].name.toLowerCase();
+
+            if (userAnswer === correctAnswer) {
+                document.getElementById('result').textContent = "Benar! 🎉";
+                score++;
+                document.getElementById('score').textContent = "Skor: " + score;
+            } else {
+                document.getElementById('result').textContent = "Salah! Jawaban yang benar adalah: " + foods[currentFoodIndex].name;
+            }
+        }
+
+        function nextFood() {
+            currentFoodIndex = (currentFoodIndex + 1) % foods.length;
+            loadFood();
+        }
+
+        // Load makanan pertama saat game dimulai
+        loadFood();
+    </script>
+
+</body>
+</html>
